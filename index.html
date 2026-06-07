@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>维普全文浏览器 - 全文阅读 学术首选 | 官方下载</title>
+<meta name="description" content="维普全文浏览器专为学术研究打造，全文检索、文献管理、PDF阅读、引用导出。下载维普全文浏览器，学术研究的最佳伙伴。">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="keywords" content="维普全文浏览器,维普浏览器,全文浏览器,学术浏览器,文献管理,论文阅读,CQVIP">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","Georgia",serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f8f7f4;color:#292524;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(248,247,244,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(30,58,138,.06)}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:#1e3a5f}
+.nav-logo svg{width:20px;height:20px}
+.nav-logo .hl{color:#1e3a5f}.nav-logo .sub{font-weight:400;font-size:14px;color:#94a3b8}
+.nav-dl{display:flex;gap:8px}
+.nav-dl a{padding:6px 18px;border-radius:4px;font-size:12px;font-weight:600;transition:all .25s;white-space:nowrap;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.nav-dl .btn-pc{background:#1e3a5f;color:#fff}
+.nav-dl .btn-pc:hover{background:#15294a;transform:translateY(-1px)}
+.nav-dl .btn-mb{background:rgba(30,58,95,.05);color:#64748b;border:1px solid rgba(30,58,95,.08)}
+.nav-dl .btn-mb:hover{background:rgba(30,58,95,.08);color:#1e3a5f}
+.hero{min-height:100vh;display:flex;align-items:center;padding:90px 48px 50px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,58,95,.02),rgba(219,234,254,.15),rgba(248,247,244,0));pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:950px;width:100%;margin:0 auto;display:flex;align-items:center;gap:50px}
+.hero-left{flex:1.2}
+.hero-left .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;font-size:11px;font-weight:600;background:rgba(30,58,95:.06);color:#1e3a5f;border:1px solid rgba(30,58,95,.08);margin-bottom:14px;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.hero-left h1{font-size:clamp(30px,4.5vw,46px);font-weight:700;line-height:1.15;margin-bottom:10px;color:#0f172a}
+.hero-left h1 .hl{color:#1e3a5f;border-bottom:2px solid rgba(30,58,95,.15);display:inline-block}
+.hero-left p{font-size:15px;color:#64748b;line-height:1.8;margin-bottom:6px}
+.hero-left .p2{font-size:13px;color:#94a3b8;margin-bottom:26px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.hero-btns a{display:inline-flex;align-items:center;gap:8px;padding:11px 28px;border-radius:4px;font-size:14px;font-weight:600;transition:all .3s}
+.hero-btns .dl-pc{background:#1e3a5f;color:#fff;box-shadow:0 2px 8px rgba(30,58,95,.15)}
+.hero-btns .dl-pc:hover{transform:translateY(-2px);background:#15294a;box-shadow:0 6px 20px rgba(30,58,95,.25)}
+.hero-btns .dl-mb{background:rgba(30,58,95,.05);color:#475569;border:1px solid rgba(30,58,95,.08)}
+.hero-btns .dl-mb:hover{background:rgba(30,58,95,.08);transform:translateY(-2px)}
+.hero-btns svg{width:16px;height:16px}
+.hero-right{flex:.9;display:flex;justify-content:center}
+.hero-book{width:200px;height:240px;position:relative}
+.hero-book .page{position:absolute;top:0;left:0;width:160px;height:220px;background:#fff;border-radius:2px 8px 8px 2px;box-shadow:0 2px 16px rgba(30,58,95,.06);border:1px solid rgba(30,58,95,.06)}
+.hero-book .p1{left:0;z-index:3}
+.hero-book .p2{left:8px;z-index:2;opacity:.7}
+.hero-book .p3{left:16px;z-index:1;opacity:.4}
+.hero-book .spine{position:absolute;left:-6px;top:4px;width:8px;height:212px;background:linear-gradient(180deg,#1e3a5f,#15294a);border-radius:2px 0 0 2px;z-index:4}
+.hero-book .p1::after{content:"全文";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:700;color:rgba(30,58,95,.03);letter-spacing:.1em}
+.hero-book .p1 .line{position:absolute;height:2px;background:rgba(30,58,95,.06);border-radius:1px}
+.hero-book .p1 .l1{top:50px;left:20px;right:20px}
+.hero-book .p1 .l2{top:70px;left:20px;right:40px}
+.hero-book .p1 .l3{top:90px;left:20px;right:30px}
+.hero-book .p1 .l4{top:130px;left:20px;right:20px}
+.hero-book .p1 .l5{top:150px;left:20px;right:45px}
+.hero-book .p1 .l6{top:170px;left:20px;right:35px}
+.section{padding:80px 48px}
+.section-title{text-align:center;font-size:clamp(24px,3.2vw,34px);font-weight:700;color:#0f172a;margin-bottom:6px;letter-spacing:.01em}
+.section-sub{text-align:center;font-size:14px;color:#94a3b8;max-width:480px;margin:0 auto 32px;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.academic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+.academic-card{padding:30px 24px;background:#fff;border:1px solid rgba(30,58,95,.06);border-radius:4px;transition:all .3s}
+.academic-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(30,58,95,.04);border-color:rgba(30,58,95,.1)}
+.academic-card .ac-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.academic-card:nth-child(1) .ac-icon{color:#1e3a5f}
+.academic-card:nth-child(2) .ac-icon{color:#2563eb}
+.academic-card:nth-child(3) .ac-icon{color:#0891b2}
+.academic-card h4{font-size:16px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.academic-card p{font-size:13px;color:#64748b;line-height:1.6;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.ref-strip{background:#fff;border-top:1px solid rgba(30,58,95,.05);border-bottom:1px solid rgba(30,58,95,.05)}
+.ref-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:800px;margin:0 auto}
+.ref-item{text-align:center;padding:24px 16px;border-right:1px solid rgba(30,58,95,.04)}
+.ref-item:last-child{border-right:none}
+.ref-item .num{font-size:26px;font-weight:700;color:#1e3a5f}
+.ref-item .l{font-size:12px;color:#94a3b8;margin-top:2px;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.feature-row{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.feature-row-item{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#fff;border:1px solid rgba(30,58,95,.04);border-radius:4px;transition:all .3s}
+.feature-row-item:hover{border-color:rgba(30,58,95,.08);box-shadow:0 2px 12px rgba(30,58,95,.02)}
+.feature-row-item .fr-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feature-row-item:nth-child(1) .fr-icon{background:rgba(30,58,95,.08);color:#1e3a5f}
+.feature-row-item:nth-child(2) .fr-icon{background:rgba(37,99,235,.08);color:#2563eb}
+.feature-row-item:nth-child(3) .fr-icon{background:rgba(8,145,178,.08);color:#0891b2}
+.feature-row-item .fr-text{flex:1}
+.feature-row-item .fr-text span{font-size:14px;color:#0f172a;display:block}
+.feature-row-item .fr-text small{font-size:12px;color:#94a3b8;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.dl-section{text-align:center;padding:80px 48px;position:relative}
+.dl-section::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,58,95,.02),transparent);pointer-events:none}
+.dl-inner{position:relative;z-index:2;max-width:540px;margin:0 auto}
+.dl-inner h2{font-size:clamp(22px,3vw,30px);font-weight:700;color:#0f172a;margin-bottom:6px}
+.dl-inner p{font-size:14px;color:#94a3b8;margin-bottom:28px;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.dl-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.dl-btns a{display:inline-flex;align-items:center;gap:8px;padding:12px 34px;border-radius:4px;font-size:14px;font-weight:600;min-width:170px;justify-content:center;transition:all .3s}
+.dl-btns .dl-pc-big{background:#1e3a5f;color:#fff;box-shadow:0 2px 8px rgba(30,58,95,.15)}
+.dl-btns .dl-pc-big:hover{transform:translateY(-3px);background:#15294a;box-shadow:0 6px 22px rgba(30,58,95,.25)}
+.dl-btns .dl-mb-big{background:rgba(30,58,95,.05);color:#475569;border:1px solid rgba(30,58,95,.08)}
+.dl-btns .dl-mb-big:hover{background:rgba(30,58,95,.08);transform:translateY(-3px)}
+.dl-btns svg{width:17px;height:17px}.dl-note{font-size:11px;color:#cbd5e1;margin-top:12px;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.footer{padding:24px 48px;text-align:center;border-top:1px solid rgba(30,58,95,.04)}
+.footer p{font-size:12px;color:#cbd5e1;line-height:1.8;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.footer a{color:#94a3b8;transition:color .2s}
+.footer a:hover{color:#64748b}
+@media(max-width:900px){
+.nav{padding:12px 20px}.hero{padding:72px 20px 40px}.hero-inner{flex-direction:column;gap:30px}.hero-right{order:-1}.hero-book{transform:scale(.8);transform-origin:center center}.hero-left{text-align:center}.hero-left p{margin:0 auto 6px}.hero-btns{justify-content:center}
+.academic-grid{grid-template-columns:1fr;max-width:400px}.ref-grid{grid-template-columns:1fr 1fr}.ref-item:nth-child(2){border-right:none}.ref-item:nth-child(1),.ref-item:nth-child(2){border-bottom:1px solid rgba(30,58,95,.04)}.section{padding:56px 20px}
+}
+@media(max-width:480px){
+.nav{padding:10px 14px}.nav-logo{font-size:16px}.nav-dl a{padding:4px 12px;font-size:11px}.hero{padding:56px 14px 36px}.hero-left h1{font-size:28px}.hero-book{transform:scale(.65)}.hero-btns{flex-direction:column;align-items:center}.hero-btns a{width:100%;justify-content:center}.section{padding:40px 14px}.ref-grid{grid-template-columns:1fr 1fr}.dl-btns{flex-direction:column;align-items:center}.dl-btns a{width:100%}.footer{padding:20px 14px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+    <a href="/" class="nav-logo"><svg viewBox="0 0 20 20" fill="none"><path d="M4 3h12v14H4z" stroke="#1e3a5f" stroke-width="1.2" fill="rgba(30,58,95,.02)"/><line x1="7" y1="6" x2="13" y2="6" stroke="#1e3a5f" stroke-width=".8"/><line x1="7" y1="9" x2="13" y2="9" stroke="#1e3a5f" stroke-width=".8"/><line x1="7" y1="12" x2="10" y2="12" stroke="#1e3a5f" stroke-width=".8"/></svg><span class="hl">维普</span><span class="sub">全文浏览器</span></a>
+    <div class="nav-dl">
+        <a href="https://www.xiazai.889988.info/" rel="nofollow noopener noreferrer" target="_blank" class="btn-pc">PC端下载</a>
+        <a href="https://www.xiazai.889988.info/" rel="nofollow noopener noreferrer" target="_blank" class="btn-mb">移动端下载</a>
+    </div>
+</nav>
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+        <div class="hero-left">
+            <div class="tag">学术研究 · 首选工具</div>
+            <h1>全文阅读<br><span class="hl">学术首选</span></h1>
+            <p>维普全文浏览器专为学术研究打造。全文检索、文献管理、PDF阅读、引用导出，一站式学术工作台。</p>
+            <p class="p2">支持 Windows / macOS / iOS / Android</p>
+            <div class="hero-btns">
+                <a href="https://www.xiazai.889988.info/" rel="nofollow noopener noreferrer" target="_blank" class="dl-pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/></svg>PC端下载</a>
+                <a href="https://www.xiazai.889988.info/" rel="nofollow noopener noreferrer" target="_blank" class="dl-mb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>移动端下载</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-book">
+                <div class="spine"></div>
+                <div class="page p1"><span class="line l1"></span><span class="line l2"></span><span class="line l3"></span><span class="line l4"></span><span class="line l5"></span><span class="line l6"></span></div>
+                <div class="page p2"></div>
+                <div class="page p3"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <h2 class="section-title">学术功能</h2>
+    <p class="section-sub">为研究者量身打造</p>
+    <div class="academic-grid">
+        <div class="academic-card"><div class="ac-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><h4>全文检索</h4><p>接入维普海量学术数据库，涵盖期刊、学位论文、会议论文等千万级文献资源，一键全文检索。</p></div>
+        <div class="academic-card"><div class="ac-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h4>文献管理</h4><p>个人文献图书馆，支持分类管理、标签标注、笔记批注。文献归档整理从此轻松有序。</p></div>
+        <div class="academic-card"><div class="ac-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c6 3 10 0 12-2v-5"/></svg></div><h4>引用导出</h4><p>支持GB/T 7714、APA、MLA等多种参考文献格式，一键生成规范引用，投稿无忧。</p></div>
+    </div>
+</section>
+<section class="section ref-strip">
+    <div class="ref-grid">
+        <div class="ref-item"><div class="num">5000万+</div><div class="l">文献资源</div></div>
+        <div class="ref-item"><div class="num">100%</div><div class="l">全文格式支持</div></div>
+        <div class="ref-item"><div class="num">8种</div><div class="l">引用格式</div></div>
+        <div class="ref-item"><div class="num">99.9%</div><div class="l">文献检索率</div></div>
+    </div>
+</section>
+<section class="section">
+    <h2 class="section-title">研究利器</h2>
+    <p class="section-sub">不止浏览，更是学术工作台</p>
+    <div class="feature-row">
+        <div class="feature-row-item"><div class="fr-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="fr-text"><span>智能PDF阅读器</span><small>高亮、批注、书签，边读边记</small></div></div>
+        <div class="feature-row-item"><div class="fr-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="fr-text"><span>文献关联推荐</span><small>AI智能推荐相关文献，拓展研究视野</small></div></div>
+        <div class="feature-row-item"><div class="fr-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="fr-text"><span>云端文献同步</span><small>多设备无缝同步，随时随地阅读研究</small></div></div>
+    </div>
+</section>
+<section class="dl-section">
+    <div class="dl-inner">
+        <h2>下载维普全文浏览器</h2>
+        <p>免费下载，学术研究的最佳伙伴。全平台支持。</p>
+        <div class="dl-btns">
+            <a href="https://www.xiazai.889988.info/" rel="nofollow noopener noreferrer" target="_blank" class="dl-pc-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg>PC端下载</a>
+            <a href="https://www.xiazai.889988.info/" rel="nofollow noopener noreferrer" target="_blank" class="dl-mb-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>移动端下载</a>
+        </div>
+        <p class="dl-note">下载即表示同意 用户协议 和 隐私政策</p>
+    </div>
+</section>
+<footer class="footer"><p>&copy; 2026 维普全文浏览器 All Rights Reserved.</p><p style="margin-top:4px"><a href="#">隐私政策</a> · <a href="#">用户协议</a> · <a href="#">联系我们</a></p></footer>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script><script>LA.init({id:"Ju40pEfBnabx2cSK",ck:"Ju40pEfBnabx2cSK"})</script>
+</body>
+</html>
